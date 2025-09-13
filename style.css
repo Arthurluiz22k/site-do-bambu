@@ -1,0 +1,108 @@
+
+body {
+  background: linear-gradient(to right, #757373, #b3d891);
+  font-family: Arial, sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+   background-color: #606460;
+  color: rgb(54, 54, 54);
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #ddd;
+}
+
+header .logo {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #333;
+}
+
+.product-page {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 40px;
+}
+
+.product-gallery img {
+  max-width: 400px;
+  width: 100%;
+  border: 1px solid #ddd;
+}
+
+.thumbs {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.thumbs img {
+  width: 80px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+}
+
+.product-info {
+  max-width: 400px;
+}
+
+.price .old-price {
+  text-decoration: line-through;
+  color: #999;
+  margin-right: 10px;
+}
+
+.price .new-price {
+  color: #e60023;
+  font-size: 1.5em;
+}
+
+.price .pix-price {
+  display: block;
+  margin-top: 5px;
+  color: #008000;
+  font-size: 0.9em;
+}
+
+.btn-buy {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #008000;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-buy:hover {
+  background: #006600;
+}
+
+.shipping {
+  margin-top: 20px;
+}
+
+.shipping input {
+  padding: 5px;
+  margin-right: 5px;
+}

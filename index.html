@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canudo de Bambu – Produto</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="python" href="index.py">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+      margin: 0; padding: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-bottom: 1px solid #ddd;
+    }
+
+    header .logo {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0; padding: 0;
+    }
+
+    header nav ul li a {
+      text-decoration: none;
+      color: #333;
+    }
+
+    .product-page {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .product-gallery img {
+      max-width: 400px;
+      width: 100%;
+      border: 1px solid #ddd;
+    }
+
+    .thumbs {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .thumbs img {
+      width: 80px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+    }
+
+    .product-info {
+      max-width: 400px;
+    }
+
+    .price .old-price {
+      text-decoration: line-through;
+      color: #999;
+      margin-right: 10px;
+    }
+
+    .price .new-price {
+      color: #e60023;
+      font-size: 1.5em;
+    }
+
+    .price .pix-price {
+      display: block;
+      margin-top: 5px;
+      color: #008000;
+      font-size: 0.9em;
+    }
+
+    .btn-buy {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #008000;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn-buy:hover {
+      background: #006600;
+    }
+
+    .shipping {
+      margin-top: 20px;
+    }
+
+    .shipping input {
+      padding: 5px;
+      margin-right: 5px;
+    }
+
+    footer {
+      background: #f1f1f1;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Can.u.do</div>
+    <nav>
+      <ul>
+        <li><a href="#">Início</a></li>
+        <li><a href="#">Canudos</a></li>
+        <li><a href="#">Acessórios</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="cart">Carrinho</div>
+  </header>
+
+  <main class="product-page">
+    <div class="product-gallery">
+      <img id="main-img" src="imagem-principal.jpg" alt="Canudo de Bambu">
+      <div class="thumbs">
+        <img src="thumb1.jpg" alt="thumb1" onclick="trocarImagem(this)">
+        <img src="thumb2.jpg" alt="thumb2" onclick="trocarImagem(this)">
+        <img src="thumb3.jpg" alt="thumb3" onclick="trocarImagem(this)">
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h1>Canudo de Bambu</h1>
+      <div class="price">
+        <span class="old-price">R$ 7,88</span>
+        <span class="new-price">R$ 6,90</span>
+        <span class="pix-price">ou R$ 6,56 via Pix</span>
+      </div>
+    <div class="stock">Disponibilidade: <strong>Imediata</strong></div>
+    <div class="quantity">
+      <label for="qty">Qtde:</label>
+      <input type="number" id="qty" min="1" value="1" onchange="alterarQuantidade(this.value - quantidade)">
+    </div>
+    <div class="total-price">
+      Total: R$ <span id="total">6.90</span>
+    </div>
+    <button class="btn-buy">Comprar</button>
+    <h1>Consulta de CEP</h1>
+<input type="text" id="cep" placeholder="Digite o CEP">
+<button onclick="consultarCEP()">Consultar</button>
+    <div class="description">
+      <h2>Sobre o Material:</h2>
+      <h4> Descubra a alternativa sustentável aos canudos de plástico com nosso pacote com 12 canudos de bambu.</h4>
+      <p>Cada canudo tem aproximadamente 20cm, tamanho padrão de canudo de plástico, ideal para qualquer bebida. Duráveis, reutilizáveis e naturais, eles são fáceis de limpar e ajudam a reduzir o impacto ambiental. Perfeitos para casa, festas ou para levar na bolsa.</p>
+    </div>
+  </div>
+</main>
+<script>
+  let precoUnitario = 6.90; // preço do pacote
+  let quantidade = 1;
+  function alterarQuantidade(valor) {
+    quantidade = parseInt(valor);
+    if (quantidade < 1) quantidade = 1; // não deixa zerar
+    document.getElementById('qty').value = quantidade;
+    document.getElementById('total').innerText = (precoUnitario * quantidade).toFixed(2);
+  }
+</script>
+
+  <footer>
+    <div class="related-products"></div>
+      <h2>Produtos relacionados</h2>
+      <p>[Cards de produtos relacionados aqui]</p>
+    </div>
+    <div class="contacts">
+      <p>Contato: (81) 992598597</p>
+    </div>
+  </footer>
+
+  <script>
+    function trocarImagem(el) {
+      document.getElementById('main-img').src = el.src;
+    }
+
+    function calcularFrete() {
+      let cep = document.getElementById('cep').value;
+      if(cep.length < 8) {
+        alert("Digite um CEP válido.");
+      } else {
+        alert("Frete calculado para o CEP: " + cep);
+      }
+    }
+  </script>
+</body>
+</html>
